@@ -1,0 +1,3 @@
+title,author,school,category,language,license,storage_uri,edition,publisher,publication_year,review_status,authority_rank
+Sample Quran Source,Sample Curator,general,quran,ar,verify-before-use,sample_quran.csv,,,,reviewed,95
+Sample Hadith Source,Sample Curator,general,hadith,ar,verify-before-use,sample_hadith.csv,,,,reviewed,85

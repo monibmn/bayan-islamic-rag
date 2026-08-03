@@ -1,0 +1,28 @@
+services:
+  backend:
+    environment:
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-3.6-flash}
+      GEMINI_FALLBACK_MODEL: ${GEMINI_FALLBACK_MODEL:-gemini-3.1-flash-lite}
+      LLM_ENABLED: ${LLM_ENABLED:-true}
+      QUERY_PLANNING_ENABLED: ${QUERY_PLANNING_ENABLED:-true}
+      ONLINE_RERANKING_ENABLED: ${ONLINE_RERANKING_ENABLED:-true}
+      LLM_VERIFICATION_ENABLED: ${LLM_VERIFICATION_ENABLED:-true}
+      ONLINE_TRANSLATION_ENABLED: ${ONLINE_TRANSLATION_ENABLED:-false}
+      OFFLINE_TRANSLATION_ENABLED: ${OFFLINE_TRANSLATION_ENABLED:-true}
+      TRANSLATION_PROVIDER: ${TRANSLATION_PROVIDER:-ollama}
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://host.docker.internal:11434}
+      OLLAMA_TRANSLATION_MODEL: ${OLLAMA_TRANSLATION_MODEL:-qwen3:4b-instruct}
+      OLLAMA_TIMEOUT_SECONDS: ${OLLAMA_TIMEOUT_SECONDS:-180}
+      TRANSLATE_SOURCE_EXCERPTS: ${TRANSLATE_SOURCE_EXCERPTS:-true}
+      RERANKER_ENABLED: ${RERANKER_ENABLED:-false}
+      WEB_CONCURRENCY: "1"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+volumes:
+  pgdata:
+    external: true
+    name: bayan-rag_pgdata_v7
+  hf_cache:
+    external: true
+    name: islamic-rag_hf_cache

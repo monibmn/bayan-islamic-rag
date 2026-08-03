@@ -1,0 +1,57 @@
+# Secrets
+.env
+.env.*
+!.env.example
+!.env.phase71.example
+*.pem
+*.key
+*.p12
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+env/
+
+# Node
+node_modules/
+dist/
+.vite/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Data, databases, model caches and backups
+data/raw_csv/*
+!data/raw_csv/.gitkeep
+data/whitelist/books_metadata.csv
+*.sql
+*.dump
+*.backup
+migration-backups/
+backups/
+.cache/
+models-cache/
+*.bin
+*.safetensors
+
+# Local runtime
+*.log
+*.pid
+request.json
+response.json
+translate-request.json
+translate-response.json
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
